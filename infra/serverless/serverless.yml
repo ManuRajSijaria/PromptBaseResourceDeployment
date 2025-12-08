@@ -1,0 +1,18 @@
+service: prompt-agentic-service
+
+provider:
+  name: aws
+  runtime: python3.11
+  region: ${opt:region, 'us-east-1'}
+  stage: ${opt:stage, 'dev'}
+  tags:
+    Project: ${opt:project, 'prompt-agentic'}
+    Environment: ${opt:stage, 'dev'}
+
+functions:
+  apiHandler:
+    handler: src/handler/lambda_handler.lambda_handler
+    events:
+      - httpApi:
+          path: /invoke
+          method: post

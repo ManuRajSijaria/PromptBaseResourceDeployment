@@ -1,0 +1,38 @@
+# Flow orchestration settings placeholder
+flow:
+  id: prompt-based-automated-agile-agentic-workflow
+  nodes:
+    - id: parser
+      type: python
+      module: langgraph.nodes.parser_node
+      class: ParserNode
+    - id: tfgen
+      type: python
+      module: langgraph.nodes.tfgen_node
+      class: TFGenNode
+      depends_on: [parser]
+    - id: sharul
+      type: python
+      module: langgraph.nodes.sharul_node
+      class: SharulNode
+      depends_on: [tfgen]
+    - id: shrekanth
+      type: python
+      module: langgraph.nodes.shrekanth_node
+      class: ShrekanthNode
+      depends_on: [sharul]
+
+  retry_policy:
+    default: 2
+
+  escalation:
+    on_failure_after_retries: create_ticket_and_alert
+
+inputs:
+  - name: raw_prompt
+    type: string
+
+outputs:
+  - name: deployment_summary
+    from_node: shrekanth
+    key: deployment_summary

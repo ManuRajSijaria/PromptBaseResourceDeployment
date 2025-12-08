@@ -1,0 +1,33 @@
+{
+  "orgName": "SampleOrg",
+  "orgId": "123456789012",
+  "defaultRegion": "ap-south-1",
+  "allowedRegions": ["ap-south-1", "us-east-1"],
+  "naming": {
+    "resourcePrefix": "sampleorg",
+    "envFormat": "{org}-{env}-{resource}-{short}",
+    "tagTemplate": {
+      "Owner": "team-cloud",
+      "Project": "{project}",
+      "Environment": "{env}",
+      "CostCenter": "CC-001"
+    }
+  },
+  "network": {
+    "defaultVpcId": "vpc-xxxxxxxx",
+    "privateSubnets": ["subnet-aaaa1111", "subnet-bbbb2222"],
+    "publicSubnets": ["subnet-cccc3333", "subnet-dddd4444"]
+  },
+  "policies": {
+    "disallowedInstanceTypes": ["t2.micro"],
+    "approvedInstanceTypes": ["t3.micro", "t3.small", "t3.medium"],
+    "iam": {
+      "require_mfa": true
+    }
+  },
+  "defaults": {
+    "lambda_timeout": 30,
+    "lambda_memory": 512,
+    "s3_block_public_access": true
+  }
+}
